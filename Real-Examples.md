@@ -64,21 +64,22 @@ import org.bukkit.plugin.java.JavaPlugin;
 
 public class ExamplePlugin extends JavaPlugin {
 
-  private ExampleConfig config;
-  private ConfigManager<ExamplePlugin> configManager;
+  private ExampleConfig config; // Our Configuration Object
+  private ConfigManager<ExamplePlugin> configManager; // Configuration Manager
 
   @Override
   public void onLoad() {
 
-    this.configManager = new ConfigManager<>(this);
-    this.configManager.registerConfigClass(ExampleConfig.class);
-    this.config = (ExampleConfig) this.configManager.getConfigClass(ExampleConfig.class);
+    this.configManager = new ConfigManager<>(this); // Create a new instance of the ConfigManager
+    this.configManager.registerConfigClass(ExampleConfig.class); // Register your Configuration class, loading of variables will be done here
+
+    this.config = (ExampleConfig) this.configManager.getConfigClass(ExampleConfig.class); // Get BaseConfig Object from Class
   }
 
   @Override
   public void onEnable() {
 
-    this.config.loadConfig();
+    this.config.loadConfig(); // Ensure you load your config onEnable
   }
 
   public ExampleConfig getExampleConfig() {
